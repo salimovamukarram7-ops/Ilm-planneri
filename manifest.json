@@ -1,0 +1,15 @@
+{
+  "name": "bintu_buxoriy — Ilm Planner",
+  "short_name": "Ilm Planner",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f5f5dc",
+  "theme_color": "#556b2f",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
