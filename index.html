@@ -255,16 +255,6 @@ function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:"appli
 function importData(){let f=$("#importFile").files[0];if(!f)return toast("Avval JSON faylni tanlang");let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.routine||!x.logs)throw Error();db=x;save();toast("Ma'lumotlar tiklandi")}catch(e){toast("Fayl noto‘g‘ri yoki mos emas")}};r.readAsText(f)}
 function clearAll(){if(confirm("Barcha ma'lumotlar butunlay o‘chiriladi. Avval zaxira yuklab oldingizmi?")&&confirm("Rostdan ham tozalansinmi?")){db=JSON.parse(JSON.stringify(defaults));save();toast("Ma'lumotlar tozalandi")}}
 function printReport(){let w=window.open("","_blank");if(!w)return toast("PDF uchun pop-up oynaga ruxsat bering");let month=today().slice(0,7),days=Object.keys(db.logs).filter(d=>d.startsWith(month)),mins=days.reduce((a,d)=>a+(db.logs[d].focus||0),0);w.document.write(`<html><head><title>bintu_buxoriy — ${month}</title><style>body{font:14px Arial;padding:35px;color:#333}h1{color:#687451}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}</style></head><body><h1>bintu_buxoriy — Oylik ilm hisoboti</h1><p>${month}</p><h2>${(mins/60).toFixed(1)} soat fokus</h2><p>Faol kunlar: ${days.length} • Kitoblar: ${db.books.length}</p><h3>Kunlik natijalar</h3><table><tr><th>Sana</th><th>Fokus (daq)</th><th>Sessiyalar</th></tr>${days.map(d=>`<tr><td>${d}</td><td>${db.logs[d].focus||0}</td><td>${db.logs[d].sessions?.length||0}</td></tr>`).join("")}</table><p>“Ilm — qalbning ziyosidir.”</p><script>window.onload=()=>window.print()<\/script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function (error) {
-        console.warn('Service Worker ro‘yxatdan o‘tmadi:', error);
-      });
-    });
-  }
-</script>
-
 </body></html>`);w.document.close()}
 function openQuick(){openModal("Tezkor qo‘shish",`<div class="grid g2">${[["Kun tartibi bandi","addRoutine()"],["Sessiya","addSession()"],["Kitob","addBook()"],["Maqsad","addGoal()"]].map(x=>`<button class="btn" onclick="${x[1]};closeModal()">${x[0]}</button>`).join("")}</div>`)}
 let timerSeconds=3000,timerRunning=false,timerInterval=null,timerBreak=false,audioCtx=null,osc=null;
